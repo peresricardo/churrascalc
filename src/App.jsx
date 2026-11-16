@@ -17,7 +17,8 @@ import {
   Minus,
   Sparkles,
   ShoppingBag,
-  ChefHat
+  ChefHat,
+  Carrot
 } from 'lucide-react';
 
 /**
@@ -28,6 +29,7 @@ const BASE_CONSUMPTION = {
   bovina: { man: 0.5, woman: 0.4, child: 0.15 }, // kg por pessoa (4h)
   suino: { man: 0.35, woman: 0.3, child: 0.1 }, // kg por pessoa (4h)
   aves: { man: 0.30, woman: 0.35, child: 0.1 }, // kg por pessoa (4h)
+  vegetariano: { man: 0.35, woman: 0.35, child: 0.1 }, // kg por pessoa (4h)
   acompanhamento: { man: 0.2, woman: 0.18, child: 0.1 }, // kg/equiv por pessoa (4h)
   cerveja: { man: 2.0, woman: 1.0, child: 0 }, // Litros por adulto (4h)
   naoAlcoolico: { man: 0.6, woman: 0.8, child: 0.6 }, // Litros por pessoa (4h)
@@ -337,6 +339,73 @@ const INITIAL_CATALOG = [
     weightFactor: 1.2,
     tip: 'O corte mais suculento da asa'
   },
+  // Vegetarianos
+  {
+    id: 'abobrinha',
+    name: 'Abobrinha',
+    category: 'vegetariano',
+    unit: 'kg',
+    defaultPrice: 11.90,
+    weightPerUnit: 1,
+    selected: false,
+    weightFactor: 1.2,
+    tip: 'Vegetariano/Vegano'
+  },
+  {
+    id: 'berinjela',
+    name: 'Berinjela',
+    category: 'vegetariano',
+    unit: 'kg',
+    defaultPrice: 10.90,
+    weightPerUnit: 1,
+    selected: false,
+    weightFactor: 1.2,
+    tip: 'Vegetariano/Vegano'
+  },
+  {
+    id: 'cebola',
+    name: 'Cebola',
+    category: 'vegetariano',
+    unit: 'kg',
+    defaultPrice: 7.50,
+    weightPerUnit: 1,
+    selected: false,
+    weightFactor: 1.2,
+    tip: 'Vegetariano/Vegano'
+  },
+  {
+    id: 'tomate',
+    name: 'Tomate',
+    category: 'vegetariano',
+    unit: 'kg',
+    defaultPrice: 23.70,
+    weightPerUnit: 1,
+    selected: false,
+    weightFactor: 1.2,
+    tip: 'Vegetariano/Vegano'
+  },
+  {
+    id: 'tomate_cereja',
+    name: 'Tomate Cereja',
+    category: 'vegetariano',
+    unit: 'kg',
+    defaultPrice: 26.90,
+    weightPerUnit: 1,
+    selected: false,
+    weightFactor: 1.2,
+    tip: 'Vegetariano/Vegano'
+  },
+  {
+    id: 'pimentoes',
+    name: 'Pimentões',
+    category: 'vegetariano',
+    unit: 'kg',
+    defaultPrice: 26.90,
+    weightPerUnit: 1,
+    selected: false,
+    weightFactor: 1.2,
+    tip: 'Vegetariano/Vegano'
+  },
 
   // Acompanhamentos
   {
@@ -494,9 +563,9 @@ const DURATIONS = [
 ];
 
 export default function App() {
-  const [men, setMen] = useState(6);
-  const [women, setWomen] = useState(6);
-  const [children, setChildren] = useState(3);
+  const [men, setMen] = useState(2);
+  const [women, setWomen] = useState(2);
+  const [children, setChildren] = useState(0);
   const [duration, setDuration] = useState(4);
 
   const [items, setItems] = useState(() =>
@@ -535,8 +604,8 @@ export default function App() {
   };
 
   const handleReset = () => {
-    setMen(3);
-    setWomen(3);
+    setMen(2);
+    setWomen(2);
     setChildren(0);
     setDuration(4);
     setItems(INITIAL_CATALOG.map(item => ({ ...item, price: item.defaultPrice })));
@@ -560,7 +629,7 @@ export default function App() {
         totalMeatKg: 0,
         totalCost: 0,
         costPerAdult: 0,
-        grouped: { carnes: [], acompanhamentos: [], bebidas: [], suprimentos: [] }
+        grouped: { carnes: [], vegetariano: [], acompanhamentos: [], bebidas: [], suprimentos: [] }
       };
     }
 
@@ -585,7 +654,13 @@ export default function App() {
         children * BASE_CONSUMPTION.aves.child) *
       durationMultiplier;
 
-    const totalAcompKg =
+    const totalVegetarianoKg =
+      (men * BASE_CONSUMPTION.vegetariano.man +
+        women * BASE_CONSUMPTION.vegetariano.woman +
+        children * BASE_CONSUMPTION.vegetariano.child) *
+      durationMultiplier;
+
+      const totalAcompKg =
       (men * BASE_CONSUMPTION.acompanhamento.man +
         women * BASE_CONSUMPTION.acompanhamento.woman +
         children * BASE_CONSUMPTION.acompanhamento.child) *
@@ -606,6 +681,7 @@ export default function App() {
     const bovinaItems = selectedItems.filter(i => i.category === 'bovina');
     const suinoItems = selectedItems.filter(i => i.category === 'suino');
     const avesItems = selectedItems.filter(i => i.category === 'aves');
+    const vegetarianoItems = selectedItems.filter(i => i.category === 'vegetariano');
     const acompItems = selectedItems.filter(i => i.category === 'acompanhamento');
     const cervejaItems = selectedItems.filter(i => i.category === 'bebida_alcool');
     const naoAlcoolItems = selectedItems.filter(i => i.category === 'bebida_nao_alcool');
@@ -614,11 +690,13 @@ export default function App() {
     const missingMeatKg =
       (bovinaItems.length === 0 ? totalBovinaKg : 0) +
       (suinoItems.length === 0 ? totalSuinoKg : 0) +
+      (vegetarianoItems.length === 0 ? totalVegetarianoKg : 0) +
       (avesItems.length === 0 ? totalAvesKg : 0);
 
     const activeMeatBaseKg =
       (bovinaItems.length > 0 ? totalBovinaKg : 0) +
       (suinoItems.length > 0 ? totalSuinoKg : 0) +
+      (vegetarianoItems.length > 0 ? totalVegetarianoKg : 0) +
       (avesItems.length > 0 ? totalAvesKg : 0);
 
     const redistributionFactor =
@@ -627,6 +705,7 @@ export default function App() {
     const effectiveBovinaKg = bovinaItems.length > 0 ? totalBovinaKg * redistributionFactor : 0;
     const effectiveSuinoKg = suinoItems.length > 0 ? totalSuinoKg * redistributionFactor : 0;
     const effectiveAvesKg = avesItems.length > 0 ? totalAvesKg * redistributionFactor : 0;
+    const effectiveVegetarianoKg = vegetarianoItems.length > 0 ? totalVegetarianoKg * redistributionFactor : 0;
 
     let calculatedList = [];
     let accumulatedMeatKg = 0;
@@ -667,6 +746,20 @@ export default function App() {
       calculatedList.push({
         ...item,
         group: 'carnes',
+        quantity: roundedQty,
+        displayQty: roundedQty >= 1 ? `${roundedQty.toFixed(1).replace('.0', '')} kg` : `${Math.round(roundedQty * 1000)} g`,
+        subtotal: roundedQty * item.price
+      });
+    });
+
+    // Processar Vegetariano
+    vegetarianoItems.forEach(item => {
+      const shareKg = (effectiveVegetarianoKg / vegetarianoItems.length) * (item.weightFactor || 1);
+      const roundedQty = Math.max(0.3, Math.ceil(shareKg * 10) / 10);
+      accumulatedMeatKg += roundedQty;
+      calculatedList.push({
+        ...item,
+        group: 'vegetariano',
         quantity: roundedQty,
         displayQty: roundedQty >= 1 ? `${roundedQty.toFixed(1).replace('.0', '')} kg` : `${Math.round(roundedQty * 1000)} g`,
         subtotal: roundedQty * item.price
@@ -773,6 +866,7 @@ export default function App() {
       costPerAdult,
       grouped: {
         carnes: calculatedList.filter(i => i.group === 'carnes'),
+        vegetarianos: calculatedList.filter(i => i.group === 'vegetariano'),
         acompanhamentos: calculatedList.filter(i => i.group === 'acompanhamentos'),
         bebidas: calculatedList.filter(i => i.group === 'bebidas'),
         suprimentos: calculatedList.filter(i => i.group === 'suprimentos'),
@@ -788,12 +882,13 @@ export default function App() {
       `🔥 *LISTA DO CHURRASCO* 🔥`,
       `👥 *Convidados:* ${men} Homens, ${women} Mulheres, ${children} Crianças (${totalGuests} pessoas)`,
       `⏱️ *Duração estimada:* ${duration} horas`,
-      `🥩 *Total de Carnes:* ${calculation.totalMeatKg.toFixed(1)} kg`,
+      `🥩 *Total de Carnes:* ${calculation?.totalMeatKg ? calculation.totalMeatKg.toFixed(1) : '0'} kg`,
       ``
     ];
 
+    // Função auxiliar protegida contra listas nulas ou indefinidas
     const addSection = (title, emoji, list) => {
-      if (list.length > 0) {
+      if (Array.isArray(list) && list.length > 0) {
         lines.push(`${emoji} *${title.toUpperCase()}*`);
         list.forEach(item => {
           const priceStr = showPrices ? ` — ${formatCurrency(item.subtotal)}` : '';
@@ -803,15 +898,19 @@ export default function App() {
       }
     };
 
-    addSection('Carnes', '🥩', calculation.grouped.carnes);
-    addSection('Acompanhamentos', '🥖', calculation.grouped.acompanhamentos);
-    addSection('Bebidas', '🍻', calculation.grouped.bebidas);
-    addSection('Suprimentos', '🔥', calculation.grouped.suprimentos);
+    // Usa optional chaining (?.) para evitar quebras caso o objeto grouped venha vazio
+    const grouped = calculation?.grouped || {};
 
-    if (showPrices) {
-      lines.push(`💰 *Custo Total Estimado:* ${formatCurrency(calculation.totalCost)}`);
+    addSection('Carnes', '🥩', grouped.carnes);
+    addSection('Legumes e Vegetais', '🥕', grouped.vegetariano || grouped.vegetarianos); // Aceita tanto singular quanto plural
+    addSection('Acompanhamentos', '🥖', grouped.acompanhamentos);
+    addSection('Bebidas', '🍻', grouped.bebidas);
+    addSection('Suprimentos', '🔥', grouped.suprimentos);
+
+    if (showPrices && calculation) {
+      lines.push(`💰 *Custo Total Estimado:* ${formatCurrency(calculation.totalCost || 0)}`);
       if (totalAdults > 0) {
-        lines.push(`🍻 *Rateio por Adulto (${totalAdults}):* ${formatCurrency(calculation.costPerAdult)}`);
+        lines.push(`🍻 *Rateio por Adulto (${totalAdults}):* ${formatCurrency(calculation.costPerAdult || 0)}`);
       }
     }
 
@@ -859,6 +958,14 @@ export default function App() {
       title: 'Aves',
       subtitle: 'Asas, sobrecoxas e coração',
       icon: Drumstick,
+      accent: 'text-amber-500',
+      badge: 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+    },
+    {
+      key: 'vegetariano',
+      title: 'Legumes',
+      subtitle: 'Legumes e vegetais',
+      icon: Carrot,
       accent: 'text-amber-500',
       badge: 'bg-amber-500/10 text-amber-400 border-amber-500/20'
     },
@@ -1097,12 +1204,13 @@ export default function App() {
               </div>
 
               {/* Abas rápidas de filtro */}
-              <div className="flex gap-2 overflow-x-auto pb-2 mb-5">
+              <div className="flex gap-2 overflow-x-auto pb-2 mb-5 flex-wrap">
                 {[
                   { id: 'all', label: 'Todos' },
                   { id: 'bovina', label: 'Bovinas' },
                   { id: 'suino', label: 'Suínos' },
                   { id: 'aves', label: 'Aves' },
+                  { id: 'vegetariano', label: 'Legumes/Vegetais' },
                   { id: 'acompanhamento', label: 'Acompanhamentos' },
                   { id: 'bebidas', label: 'Bebidas' },
                   { id: 'suprimento', label: 'Suprimentos' },
@@ -1268,6 +1376,7 @@ export default function App() {
                 <div className="space-y-5 mt-4 max-h-[520px] overflow-y-auto pr-1">
                   {[
                     { title: 'Carnes', list: calculation.grouped.carnes, color: 'text-red-400' },
+                    { title: 'Legumes/Vegetais', list: calculation.grouped.vegetarianos, color: 'text-red-400' },
                     { title: 'Acompanhamentos', list: calculation.grouped.acompanhamentos, color: 'text-yellow-400' },
                     { title: 'Bebidas', list: calculation.grouped.bebidas, color: 'text-orange-400' },
                     { title: 'Suprimentos', list: calculation.grouped.suprimentos, color: 'text-stone-300' },
