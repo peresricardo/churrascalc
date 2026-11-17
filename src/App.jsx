@@ -18,7 +18,8 @@ import {
   Sparkles,
   ShoppingBag,
   ChefHat,
-  Carrot
+  Carrot,
+  CupSoda
 } from 'lucide-react';
 
 /**
@@ -26,12 +27,12 @@ import {
  * Consumo base referencial para um evento padrão de 4 horas.
  */
 const BASE_CONSUMPTION = {
-  bovina: { man: 0.5, woman: 0.4, child: 0.15 }, // kg por pessoa (4h)
-  suino: { man: 0.35, woman: 0.3, child: 0.1 }, // kg por pessoa (4h)
-  aves: { man: 0.30, woman: 0.35, child: 0.1 }, // kg por pessoa (4h)
-  vegetariano: { man: 0.35, woman: 0.35, child: 0.1 }, // kg por pessoa (4h)
+  bovina: { man: 0.1, woman: 0.1, child: 0.15 }, // kg por pessoa (4h)
+  suino: { man: 0.15, woman: 0.15, child: 0.1 }, // kg por pessoa (4h)
+  aves: { man: 0.10, woman: 0.15, child: 0.1 }, // kg por pessoa (4h)
+  vegetariano: { man: 0.15, woman: 0.15, child: 0.1 }, // kg por pessoa (4h)
   acompanhamento: { man: 0.2, woman: 0.18, child: 0.1 }, // kg/equiv por pessoa (4h)
-  cerveja: { man: 2.0, woman: 1.0, child: 0 }, // Litros por adulto (4h)
+  cerveja: { man: 1.0, woman: 1.0, child: 0 }, // Litros por adulto (4h)
   naoAlcoolico: { man: 0.6, woman: 0.8, child: 0.6 }, // Litros por pessoa (4h)
 };
 
@@ -627,6 +628,9 @@ export default function App() {
       return {
         results: [],
         totalMeatKg: 0,
+        totalCarnes: 0,
+        totalBebidas: 0,
+        totalCervejas: 0,
         totalCost: 0,
         costPerAdult: 0,
         grouped: { carnes: [], vegetariano: [], acompanhamentos: [], bebidas: [], suprimentos: [] }
@@ -859,9 +863,24 @@ export default function App() {
     const totalCost = calculatedList.reduce((sum, item) => sum + item.subtotal, 0);
     const costPerAdult = totalAdults > 0 ? totalCost / totalAdults : totalCost / totalGuests;
 
+    const customRound = (value) => {
+      const integerPart = Math.floor(value);
+      const decimalPart = value - integerPart;
+
+      // Se o decimal for até 0.5, mantém a parte inteira. Se for maior que 0.5, soma +1.
+      if (decimalPart <= 0.5) {
+        return integerPart;
+      } else {
+        return integerPart + 1;
+      }
+    };
+
     return {
       results: calculatedList,
       totalMeatKg: accumulatedMeatKg,
+      totalCarnes: ((0.5 * totalAdults) + (0.15 * children)) * durationMultiplier,
+      totalBebidas: customRound((1 * totalAdults) * durationMultiplier),
+      totalCervejas: customRound((3 * totalAdults) * durationMultiplier),
       totalCost,
       costPerAdult,
       grouped: {
@@ -1172,6 +1191,85 @@ export default function App() {
                   })}
                 </div>
               </div>
+              {/* NOVO: Card Total de Carnes */}
+              <div className="mt-5 pt-5 border-t border-stone-800/80">
+                <div className="rounded-2xl bg-[#191512] border border-stone-800/90 px-5 py-4 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/20">
+                      <Beef className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-white leading-tight">
+                        Total de Carnes
+                      </h3>
+                      <p className="text-xs text-stone-400 mt-0.5">
+                        Peso total sugerido
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="text-right">
+                    <span className="text-2xl sm:text-3xl font-black text-amber-500 tracking-tight block leading-none">
+                      {calculation.totalCarnes.toFixed(2).replace('.', ',')} kg
+                    </span>
+                    <span className="text-[11px] sm:text-xs text-stone-300 block mt-1.5">
+                      Faixa: {calculation.totalCarnes.toFixed(2).replace('.', ',')} kg a{' '}
+                      {(calculation.totalCarnes * 1.2).toFixed(2).replace('.', ',')} kg
+                    </span>
+                  </div>
+                </div>
+              </div>
+              {/* NOVO: Card Total de Bebidas */}
+              <div className="mt-3 pt-3 border-t border-stone-800/80">
+                <div className="rounded-2xl bg-[#191512] border border-stone-800/90 px-5 py-4 flex items-center justify-between gap-4">
+                  {/* Lado Esquerdo: Ícone e Títulos */}
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 text-orange-400 border border-orange-500/20">
+                      <CupSoda className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-white leading-tight">
+                        Total de Bebidas - Sucos e Refrigerantes
+                      </h3>
+                      <p className="text-xs text-stone-400 mt-0.5">
+                        Líquidos totais estimados em Litros
+                      </p>
+                    </div>
+                  </div>
+                  {/* Lado Direito: Valor em Litros e Legenda */}
+                  <div className="text-right">
+                    <span className="text-2xl sm:text-3xl font-black text-amber-500 tracking-tight block leading-none">
+                      {calculation.totalBebidas ? calculation.totalBebidas.toFixed(1).replace('.', ',') : '0,0'} L
+                    </span>
+                  </div>
+                </div>
+              </div>
+              {/* NOVO: Card Total de Cervejas */}
+              <div className="mt-3 pt-3 border-t border-stone-800/80">
+                <div className="rounded-2xl bg-[#191512] border border-stone-800/90 px-5 py-4 flex items-center justify-between gap-4">
+                  {/* Lado Esquerdo: Ícone e Títulos */}
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 text-orange-400 border border-orange-500/20">
+                      <Beer className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-white leading-tight">
+                        Total de Cerveja
+                      </h3>
+                      <p className="text-xs text-stone-400 mt-0.5">
+                        Latas de 350ml cada
+                      </p>
+                    </div>
+                  </div>
+                  {/* Lado Direito: Valor em Litros e Legenda */}
+                  <div className="text-right">
+                    <span className="text-2xl sm:text-3xl font-black text-amber-500 tracking-tight block leading-none">
+                      {calculation.totalCervejas ? calculation.totalCervejas.toFixed(1).replace('.', ',') : '0,0'} Latas
+                    </span>
+                  </div>
+                </div>
+              </div>
+
             </section>
 
             {/* 2. Seleção Personalizável de Itens */}
