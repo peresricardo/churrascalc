@@ -1,0 +1,8 @@
+{
+  "contrafile":  { "slug": "contrafile-swift-linha-combo-kg", "tipo": "kg" },
+  "linguica":    { "slug": "linguica-toscana-swift-700g", "tipo": "embalagem", "gramas": 700 },
+  "coxinha_asa": { "slug": "coxinha-da-asa-temperada-swift-1kg", "tipo": "embalagem", "gramas": 1000 },
+  "sobrecoxa":   { "slug": "sobrecoxa-de-frango-swift-1kg", "tipo": "embalagem", "gramas": 1000 },
+  "tulipa":      { "slug": "meio-da-asa-tulipa-swift-1kg", "tipo": "embalagem", "gramas": 1000 },
+  "pao_alho":    { "slug": "pao-de-alho-baguete-tradicional-swift-400g", "tipo": "pacote" }
+}

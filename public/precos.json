@@ -1,0 +1,241 @@
+{
+  "atualizado_em": "2026-11-27T20:49:29.931Z",
+  "cep": "05641000",
+  "itens": {
+    "alcatra": {
+      "preco": 46.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "assadotira": {
+      "preco": 39.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "bananinha": {
+      "preco": 53.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "ancho": {
+      "preco": 68.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "contrafile": {
+      "preco": 55.9,
+      "unidade": "kg",
+      "fonte": "swift"
+    },
+    "costela": {
+      "preco": 34.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "cupim": {
+      "preco": 38.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "denver": {
+      "preco": 134.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "flatiron": {
+      "preco": 89.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "fraldinha": {
+      "preco": 42.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "maminha": {
+      "preco": 44.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "peito": {
+      "preco": 37.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "picanha": {
+      "preco": 79.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "tbone": {
+      "preco": 64.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "tomahawk": {
+      "preco": 135.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "linguica": {
+      "preco": 27,
+      "unidade": "kg",
+      "fonte": "swift"
+    },
+    "costelinha_suina": {
+      "preco": 27.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "lombo": {
+      "preco": 26.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "panceta_suina": {
+      "preco": 35.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "porchetta_suina": {
+      "preco": 42.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "picanha_suina": {
+      "preco": 29.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "linguica_frango": {
+      "preco": 18.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "coxinha_asa": {
+      "preco": 16.9,
+      "unidade": "kg",
+      "fonte": "swift"
+    },
+    "coracao": {
+      "preco": 28.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "peito_frango": {
+      "preco": 22.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "sobrecoxa": {
+      "preco": 13.9,
+      "unidade": "kg",
+      "fonte": "swift"
+    },
+    "tulipa": {
+      "preco": 28.9,
+      "unidade": "kg",
+      "fonte": "swift"
+    },
+    "abobrinha": {
+      "preco": 11.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "berinjela": {
+      "preco": 10.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "cebola": {
+      "preco": 7.5,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "tomate": {
+      "preco": 23.7,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "tomate_cereja": {
+      "preco": 26.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "pimentoes": {
+      "preco": 26.9,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "pao_alho": {
+      "preco": 14.9,
+      "unidade": "pct",
+      "fonte": "swift"
+    },
+    "queijo_coalho": {
+      "preco": 24.9,
+      "unidade": "pct",
+      "fonte": "manual"
+    },
+    "arroz": {
+      "preco": 6.5,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "farofa": {
+      "preco": 8.9,
+      "unidade": "pct",
+      "fonte": "manual"
+    },
+    "vinagrete": {
+      "preco": 12,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "salada_maionese": {
+      "preco": 16.5,
+      "unidade": "kg",
+      "fonte": "manual"
+    },
+    "cerveja": {
+      "preco": 4.2,
+      "unidade": "latas",
+      "fonte": "manual"
+    },
+    "refrigerante": {
+      "preco": 9.5,
+      "unidade": "garrafas 2L",
+      "fonte": "manual"
+    },
+    "suco": {
+      "preco": 8.5,
+      "unidade": "caixas 1L",
+      "fonte": "manual"
+    },
+    "agua": {
+      "preco": 3.5,
+      "unidade": "garrafas 1.5L",
+      "fonte": "manual"
+    },
+    "carvao": {
+      "preco": 24,
+      "unidade": "sacos 5kg",
+      "fonte": "manual"
+    },
+    "sal_grosso": {
+      "preco": 5.5,
+      "unidade": "pct 1kg",
+      "fonte": "manual"
+    },
+    "gelo": {
+      "preco": 14,
+      "unidade": "sacos 5kg",
+      "fonte": "manual"
+    },
+    "descartaveis": {
+      "preco": 28,
+      "unidade": "kits",
+      "fonte": "manual"
+    }
+  }
+}
